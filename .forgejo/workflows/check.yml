@@ -24,18 +24,7 @@ jobs:
       matrix:
         system:
           - x86_64-linux
-        test:
-          - treefmt
-          - clippy
-          - deny
-          - nextest
-          - module-ipv4-only-test
-          - module-ipv4-test
-          - module-ipv6-only-test
-          - module-ipv6-test
-          - module-nginx-test
     env:
-      TEST: ${{ matrix.test }}
       SYSTEM: ${{ matrix.system }}
     steps:
       - name: Checkout Repo
@@ -43,8 +32,7 @@ jobs:
       - run: nix --version
       - name: Run tests
         run: |
-          nix build --print-build-logs \
-            .#checks."$SYSTEM"."$TEST"
+          nix-fast-build --no-nom --skip-cached --eval-workers 2 --systems "$SYSTEM" --flake .#checks
   trigger-release:
     runs-on: nixos-taurus
     needs: checks
