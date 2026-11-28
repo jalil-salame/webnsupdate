@@ -7,7 +7,9 @@
   "automergeStrategy": "auto",
   "automergeType": "pr",
   "commitBodyTable": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "extends": [
     "config:best-practices",
     ":maintainLockFilesWeekly",
