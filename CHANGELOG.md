@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.4.5](https://git.salame.cl/jalil/webnsupdate/compare/v0.4.4...v0.4.5) - 2026-11-28
+
+
+### <!-- 1 -->🐛 Bug Fixes
+
+- *(rust)* use Duration::from_mins
+- *(deps)* update rust crate tower-http to 0.7.0
+- *(clippy)* new warnings on latest nightly
+- *(deps)* update rust crate base64 to 0.23.0
+- *(lints)* new lints in Rust 1.101.0
+
 ## [0.4.4](https://git.salame.cl/jalil/webnsupdate/compare/v0.4.3...v0.4.4) - 2026-02-11
 
 
