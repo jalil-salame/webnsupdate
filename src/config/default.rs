@@ -1,8 +1,8 @@
 //! --- Default Values (sadly serde doesn't have a way to specify a constant as
 //! a default value) ---
 
-pub fn ttl() -> humantime::Duration {
-    crate::DEFAULT_TTL.into()
+pub fn ttl() -> std::time::Duration {
+    crate::DEFAULT_TTL
 }
 
 pub fn salt() -> Box<str> {

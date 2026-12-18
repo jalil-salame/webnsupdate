@@ -58,7 +58,7 @@ impl<'r> RecordUpdate<'r> {
         Action::Reassign {
             domain: self.domain,
             to: ip.into(),
-            ttl: *self.record.ttl,
+            ttl: self.record.ttl,
         }
     }
 
@@ -151,7 +151,7 @@ impl<'r> RecordUpdate<'r> {
         Ok(Some(Action::Reassign {
             domain,
             to: ip.into(),
-            ttl: *self.record.ttl,
+            ttl: self.record.ttl,
         }))
     }
 }
@@ -309,7 +309,7 @@ impl<'a> Action<'a> {
             .map(move |to| Self::Reassign {
                 domain,
                 to,
-                ttl: *record.ttl,
+                ttl: record.ttl,
             })
             .chain({
                 match (record.router_domain.as_deref(), ips.ipv6) {
@@ -317,7 +317,7 @@ impl<'a> Action<'a> {
                         Some(Self::Reassign {
                             domain,
                             to: ip.into(),
-                            ttl: *record.ttl,
+                            ttl: record.ttl,
                         })
                     }
                     (Some(_) | None, Some(_) | None) => None,

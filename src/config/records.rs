@@ -116,8 +116,11 @@ impl Records {
 #[cfg_attr(test, derive(serde::Serialize))]
 pub struct Record {
     /// Time To Live (in seconds) to set on the DNS records
-    #[serde(default = "default::ttl", with = "serde_humantime")]
-    pub ttl: humantime::Duration,
+    #[serde(
+        default = "default::ttl",
+        with = "jiff::fmt::serde::unsigned_duration::friendly::compact::required"
+    )]
+    pub ttl: std::time::Duration,
 
     /// If provided, when an IPv6 prefix is provided with an update, this will
     /// be used to derive the full IPv6 address of the client
@@ -145,7 +148,7 @@ impl Record {
     #[cfg(test)]
     pub fn new() -> Self {
         Self {
-            ttl: crate::DEFAULT_TTL.into(),
+            ttl: crate::DEFAULT_TTL,
             client_id: None,
             router_domain: None,
             ip_type: IpType::Both,
@@ -231,38 +234,5 @@ impl std::str::FromStr for IpType {
                 miette::bail!("expected one of 'ipv4-only', 'ipv6-only' or 'both', got '{s}'");
             }
         }
-    }
-}
-
-/// Implementations of serialize and deserialize for [`humantime::Duration`]
-mod serde_humantime {
-    pub fn deserialize<'de, D>(de: D) -> Result<humantime::Duration, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        struct Visitor;
-        impl serde::de::Visitor<'_> for Visitor {
-            type Value = humantime::Duration;
-
-            fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
-                write!(formatter, "a duration (e.g. 5s)")
-            }
-
-            fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-            where
-                E: serde::de::Error,
-            {
-                v.parse().map_err(E::custom)
-            }
-        }
-        de.deserialize_str(Visitor)
-    }
-
-    #[cfg(test)]
-    pub fn serialize<S>(duration: &humantime::Duration, ser: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        ser.serialize_str(&duration.to_string())
     }
 }
