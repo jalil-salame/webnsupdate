@@ -6,11 +6,13 @@ use std::io::Write;
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::PathBuf;
 
+use aws_lc_rs::digest::Context;
+use aws_lc_rs::digest::Digest;
+use aws_lc_rs::digest::SHA256;
 use base64::prelude::*;
-use miette::Context;
+use miette::Context as _;
 use miette::IntoDiagnostic;
 use miette::Result;
-use ring::digest::Digest;
 
 /// Create a password file
 ///
@@ -38,14 +40,14 @@ impl Mkpasswd {
 }
 
 pub fn hash_basic_auth(user_pass: &[u8], salt: &str) -> Digest {
-    let mut context = ring::digest::Context::new(&ring::digest::SHA256);
+    let mut context = Context::new(&SHA256);
     context.update(user_pass);
     context.update(salt.as_bytes());
     context.finish()
 }
 
 pub fn hash_identity(username: &str, password: &str, salt: &str) -> Digest {
-    let mut context = ring::digest::Context::new(&ring::digest::SHA256);
+    let mut context = Context::new(&SHA256);
     context.update(username.as_bytes());
     context.update(b":");
     context.update(password.as_bytes());
