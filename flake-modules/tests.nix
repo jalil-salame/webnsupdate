@@ -318,9 +318,6 @@
                     machine.log(f"shutdown machine (pid: {machine.get_systemd_process})")
                     machine.shutdown()
 
-                    del machine.get_systemd_process
-                    machine._notify_ready = False
-
                     with machine.nested("start machine"):
                       machine.start()
                       machine.log(f"started machine (pid: {machine.get_systemd_process})")
